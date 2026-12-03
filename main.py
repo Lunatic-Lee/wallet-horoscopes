@@ -24,7 +24,10 @@ def main() -> None:
     assert "\n" not in line and "\r" not in line, "entry must be a single line"
     words = line.split()
     assert len(words) <= 20, f"entry is {len(words)} words, must be at most 20"
-    assert len(data) == len(ENTRY.encode("utf-8")), "byte count mismatch"
+    assert len(data) == len(ENTRY.encode("utf-8")), (
+        f"byte count mismatch: encoded {len(data)} bytes, "
+        f"expected {len(ENTRY.encode('utf-8'))} bytes"
+    )
 
     # Write exactly the sentence, no trailing newline, so the file is
     # byte-identical to the entry string.
